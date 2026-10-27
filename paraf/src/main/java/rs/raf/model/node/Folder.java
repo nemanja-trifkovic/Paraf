@@ -28,7 +28,7 @@ public class Folder extends NodeComponent
         return List.copyOf(children);
     }
 
-    public void addChild(@NonNull NodeComponent child)
+    void addChild(@NonNull NodeComponent child)
     {
         children.add(child);
         child.setParent(this);
