@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 public abstract class NodeComponent
 {
@@ -18,4 +20,5 @@ public abstract class NodeComponent
     }
 
     public abstract boolean isLeaf();
+    public abstract List<NodeComponent> getChildren();
 }

@@ -2,9 +2,11 @@ package rs.raf.model.node;
 
 import lombok.NonNull;
 
+import java.util.List;
+
 public abstract class Document extends NodeComponent
 {
-    private String content  = "";
+    private String content = "";
 
     public Document(@NonNull String name)
     {
@@ -18,6 +20,12 @@ public abstract class Document extends NodeComponent
     public boolean isLeaf()
     {
         return true;
+    }
+
+    @Override
+    public List<NodeComponent> getChildren()
+    {
+        return List.of();
     }
 
     public String getContent()

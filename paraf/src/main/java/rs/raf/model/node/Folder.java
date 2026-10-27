@@ -22,6 +22,7 @@ public class Folder extends NodeComponent
         return false;
     }
 
+    @Override
     public List<NodeComponent> getChildren()
     {
         return List.copyOf(children);
