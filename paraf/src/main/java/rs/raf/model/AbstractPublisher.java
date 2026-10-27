@@ -1,5 +1,7 @@
 package rs.raf.model;
 
+import lombok.NonNull;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,14 +10,14 @@ public abstract class AbstractPublisher implements Publisher
     private final List<Subscriber> subscribers = new ArrayList<>();
 
     @Override
-    public void addSubscriber(Subscriber subscriber)
+    public void addSubscriber(@NonNull Subscriber subscriber)
     {
         if(!subscribers.contains(subscriber))
             subscribers.add(subscriber);
     }
 
     @Override
-    public void removeSubscriber(Subscriber subscriber)
+    public void removeSubscriber(@NonNull Subscriber subscriber)
     {
         subscribers.remove(subscriber);
     }
@@ -23,6 +25,6 @@ public abstract class AbstractPublisher implements Publisher
     @Override
     public void notifySubscribers()
     {
-        subscribers.forEach(Subscriber::update);
+        List.copyOf(subscribers).forEach(Subscriber::update);
     }
 }
