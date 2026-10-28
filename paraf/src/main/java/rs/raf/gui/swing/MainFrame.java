@@ -18,12 +18,9 @@ public class MainFrame extends JFrame
     private static final int FONT_SIZE = 14;
 
     private final JTextArea textArea;
-    private final ActionManager actionManager;
 
     private MainFrame()
     {
-        actionManager = new ActionManager();
-
         setTitle(TITLE);
 
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -65,6 +62,8 @@ public class MainFrame extends JFrame
 
     private JMenuBar createMenuBar()
     {
+        ActionManager actionManager = ApplicationFramework.getInstance().getActionManager();
+
         JMenuBar menuBar = new JMenuBar();
 
         JMenu fileMenu = new JMenu(FILE_MENU_TITLE);
@@ -81,6 +80,8 @@ public class MainFrame extends JFrame
 
     private JToolBar createToolBar()
     {
+        ActionManager actionManager = ApplicationFramework.getInstance().getActionManager();
+
         JToolBar toolBar = new JToolBar();
 
         toolBar.add(actionManager.getNewDocumentAction());
