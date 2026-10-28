@@ -70,6 +70,7 @@ public class MainFrame extends JFrame
         JMenu fileMenu = new JMenu(FILE_MENU_TITLE);
         fileMenu.setMnemonic(KeyEvent.VK_F);
 
+        fileMenu.add(new JMenuItem(actionManager.getNewFolderAction()));
         fileMenu.add(new JMenuItem(actionManager.getExitAction()));
 
         menuBar.add(fileMenu);
@@ -79,7 +80,10 @@ public class MainFrame extends JFrame
     private JToolBar createToolBar()
     {
         JToolBar toolBar = new JToolBar();
+
+        toolBar.add(actionManager.getNewFolderAction());
         toolBar.add(actionManager.getExitAction());
+
         toolBar.setFloatable(false);
         return toolBar;
     }

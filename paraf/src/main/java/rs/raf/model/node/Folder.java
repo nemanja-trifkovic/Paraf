@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Folder extends NodeComponent
 {
-    public static final String DEFAULT_NAME_PREFIX = "Folder";
+    public static final String BASE_NAME = "Folder";
 
     private final List<NodeComponent> children = new ArrayList<>();
 

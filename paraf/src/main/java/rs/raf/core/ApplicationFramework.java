@@ -4,6 +4,7 @@ package rs.raf.core;
 import lombok.Getter;
 import rs.raf.gui.swing.MainFrame;
 import rs.raf.model.history.History;
+import rs.raf.model.naming.SequentialNamingStrategy;
 import rs.raf.model.node.Project;
 
 @Getter
@@ -14,7 +15,7 @@ public final class ApplicationFramework
 
     private ApplicationFramework()
     {
-        this.project = new Project();
+        this.project = new Project(new SequentialNamingStrategy());
         this.history = new History();
     }
 
