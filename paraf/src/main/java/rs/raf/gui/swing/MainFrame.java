@@ -7,42 +7,54 @@ import rs.raf.gui.swing.history.HistoryPanel;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.KeyEvent;
+import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
-public class MainFrame extends JFrame
+public final class MainFrame
 {
     public static final String TITLE = "Paraf";
 
-    private static final String FILE_MENU_TITLE = "File";
     private static final int TEXT_MARGIN = 8;
     private static final int FONT_SIZE = 14;
 
+    private final JFrame frame;
     private final JTextArea textArea;
+    private final HistoryPanel historyPanel;
 
     private MainFrame()
     {
-        setTitle(TITLE);
+        ApplicationFramework app = ApplicationFramework.getInstance();
+        ActionManager actions = app.getActionManager();
+
+        this.frame =new JFrame(TITLE);
 
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(screenSize.width / 2, screenSize.height / 2);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(screenSize.width / 2, screenSize.height / 2);
+        frame.setLocationRelativeTo(null);
 
-        setJMenuBar(createMenuBar());
-        add(createToolBar(), BorderLayout.NORTH);
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(new WindowAdapter()
+        {
+            @Override
+            public void windowClosing(WindowEvent e)
+            {
+                actions.getExitAction().actionPerformed(new ActionEvent(frame,ActionEvent.ACTION_PERFORMED,"close"));
+            }
+        });
 
-        textArea = new JTextArea();
+        this.textArea = new JTextArea();
         textArea.setLineWrap(true);
         textArea.setWrapStyleWord(true);
         textArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, FONT_SIZE));
-        textArea.setBorder(BorderFactory.createEmptyBorder(
-                TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN
-        ));
+        textArea.setBorder(BorderFactory.createEmptyBorder(TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN));
 
-        add(new JScrollPane(textArea), BorderLayout.CENTER);
-        HistoryPanel historyPanel = new HistoryPanel(ApplicationFramework.getInstance().getHistory());
+        this.historyPanel = new HistoryPanel(app.getHistory());
 
-        add(historyPanel, BorderLayout.EAST);
+        frame.setJMenuBar(new MainMenuBar(actions));
+        frame.add(new MainToolBar(actions), BorderLayout.NORTH);
+        frame.add(new JScrollPane(textArea), BorderLayout.CENTER);
+        frame.add(historyPanel,BorderLayout.EAST);
     }
 
     private static final class Holder
@@ -60,36 +72,18 @@ public class MainFrame extends JFrame
         return textArea;
     }
 
-    private JMenuBar createMenuBar()
+    public void display()
     {
-        ActionManager actionManager = ApplicationFramework.getInstance().getActionManager();
-
-        JMenuBar menuBar = new JMenuBar();
-
-        JMenu fileMenu = new JMenu(FILE_MENU_TITLE);
-        fileMenu.setMnemonic(KeyEvent.VK_F);
-
-        fileMenu.add(new JMenuItem(actionManager.getNewDocumentAction()));
-        fileMenu.add(new JMenuItem(actionManager.getNewCodeDocumentAction()));
-        fileMenu.add(new JMenuItem(actionManager.getNewFolderAction()));
-        fileMenu.add(new JMenuItem(actionManager.getExitAction()));
-
-        menuBar.add(fileMenu);
-        return menuBar;
+        frame.setVisible(true);
     }
 
-    private JToolBar createToolBar()
+    public void close()
     {
-        ActionManager actionManager = ApplicationFramework.getInstance().getActionManager();
+        frame.dispose();
+    }
 
-        JToolBar toolBar = new JToolBar();
-
-        toolBar.add(actionManager.getNewDocumentAction());
-        toolBar.add(actionManager.getNewCodeDocumentAction());
-        toolBar.add(actionManager.getNewFolderAction());
-        toolBar.add(actionManager.getExitAction());
-
-        toolBar.setFloatable(false);
-        return toolBar;
+    public void showError(String message)
+    {
+        JOptionPane.showMessageDialog(frame, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 }
