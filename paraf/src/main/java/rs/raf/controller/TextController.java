@@ -17,7 +17,6 @@ public class TextController implements DocumentListener
         this.document = document;
         this.textArea = textArea;
 
-        textArea.setText(document.getContent());
         textArea.getDocument().addDocumentListener(this);
     }
 
