@@ -1,0 +1,9 @@
+package rs.raf.controller;
+
+import lombok.Getter;
+
+@Getter
+public final class ActionManager
+{
+    private final ExitAction exitAction = new ExitAction();
+}
