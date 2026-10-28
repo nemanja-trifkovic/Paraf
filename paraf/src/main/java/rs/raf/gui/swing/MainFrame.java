@@ -1,5 +1,8 @@
 package rs.raf.gui.swing;
 
+import rs.raf.core.ApplicationFramework;
+import rs.raf.gui.swing.history.HistoryPanel;
+
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
@@ -40,6 +43,9 @@ public class MainFrame extends JFrame {
         textArea.setBorder(BorderFactory.createEmptyBorder(TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN));
 
         add(new JScrollPane(textArea), BorderLayout.CENTER);
+        HistoryPanel historyPanel = new HistoryPanel(ApplicationFramework.getInstance().getHistory());
+
+        add(historyPanel, BorderLayout.EAST);
     }
 
     private static final class Holder
