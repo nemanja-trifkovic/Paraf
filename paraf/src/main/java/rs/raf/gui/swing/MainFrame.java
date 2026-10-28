@@ -70,6 +70,8 @@ public class MainFrame extends JFrame
         JMenu fileMenu = new JMenu(FILE_MENU_TITLE);
         fileMenu.setMnemonic(KeyEvent.VK_F);
 
+        fileMenu.add(new JMenuItem(actionManager.getNewDocumentAction()));
+        fileMenu.add(new JMenuItem(actionManager.getNewCodeDocumentAction()));
         fileMenu.add(new JMenuItem(actionManager.getNewFolderAction()));
         fileMenu.add(new JMenuItem(actionManager.getExitAction()));
 
@@ -81,6 +83,8 @@ public class MainFrame extends JFrame
     {
         JToolBar toolBar = new JToolBar();
 
+        toolBar.add(actionManager.getNewDocumentAction());
+        toolBar.add(actionManager.getNewCodeDocumentAction());
         toolBar.add(actionManager.getNewFolderAction());
         toolBar.add(actionManager.getExitAction());
 
