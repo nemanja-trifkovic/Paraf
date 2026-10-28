@@ -34,6 +34,6 @@ public final class ApplicationFramework
 
     public void initialize()
     {
-        MainFrame.getInstance().setVisible(true);
+        MainFrame.getInstance().display();
     }
 }

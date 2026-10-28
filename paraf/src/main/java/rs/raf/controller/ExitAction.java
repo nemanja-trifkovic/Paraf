@@ -1,5 +1,7 @@
 package rs.raf.controller;
 
+import rs.raf.gui.swing.MainFrame;
+
 import java.awt.event.ActionEvent;
 
 public class ExitAction extends ParafAbstractAction
@@ -12,6 +14,6 @@ public class ExitAction extends ParafAbstractAction
     @Override
     protected void perform(ActionEvent event)
     {
-        System.exit(0);
+        MainFrame.getInstance().close();
     }
 }
