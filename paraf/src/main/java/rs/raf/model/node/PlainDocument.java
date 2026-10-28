@@ -4,7 +4,7 @@ import lombok.NonNull;
 
 public class PlainDocument extends Document
 {
-    public static final String DEFAULT_NAME_PREFIX = "Document";
+    public static final String BASE_NAME = "Document";
 
     public PlainDocument(@NonNull String name)
     {

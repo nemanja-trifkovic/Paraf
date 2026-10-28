@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.NonNull;
 import rs.raf.model.AbstractPublisher;
 import rs.raf.model.naming.NamingStrategy;
-import rs.raf.model.naming.SequentialNamingStrategy;
 
 @Getter
 public final class Project extends AbstractPublisher
@@ -16,19 +15,14 @@ public final class Project extends AbstractPublisher
     @Getter(AccessLevel.NONE)
     private final NamingStrategy namingStrategy;
 
-    public Project()
-    {
-        this(new SequentialNamingStrategy());
-    }
-
     public Project(@NonNull NamingStrategy namingStrategy)
     {
         this.namingStrategy = namingStrategy;
     }
 
-    public String nextDefaultName(String prefix)
+    public String nextDefaultName(String baseName)
     {
-        return namingStrategy.nextName(prefix);
+        return namingStrategy.nextName(baseName);
     }
 
     private void addNode(@NonNull Folder target, @NonNull NodeComponent node)
