@@ -1,12 +1,35 @@
 package rs.raf.core;
 
 
+import lombok.Getter;
 import rs.raf.gui.swing.MainFrame;
+import rs.raf.model.history.History;
+import rs.raf.model.node.Project;
 
-public class ApplicationFramework {
+@Getter
+public final class ApplicationFramework
+{
+    private final Project project;
+    private final History history;
 
-    public void initialize() {
-        MainFrame mainFrame = new MainFrame();
-        mainFrame.setVisible(true);
+    private ApplicationFramework()
+    {
+        this.project = new Project();
+        this.history = new History();
+    }
+
+    private static final class Holder
+    {
+        private static final ApplicationFramework INSTANCE = new ApplicationFramework();
+    }
+
+    public static ApplicationFramework getInstance()
+    {
+        return Holder.INSTANCE;
+    }
+
+    public void initialize()
+    {
+        MainFrame.getInstance().setVisible(true);
     }
 }

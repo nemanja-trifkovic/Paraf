@@ -24,7 +24,7 @@ public class MainFrame extends JFrame {
 
     private final JTextArea textArea;
 
-    public MainFrame() {
+    private MainFrame() {
         setTitle(TITLE);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         setSize(screenSize.width / 2, screenSize.height / 2);
@@ -40,6 +40,11 @@ public class MainFrame extends JFrame {
         textArea.setBorder(BorderFactory.createEmptyBorder(TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN));
 
         add(new JScrollPane(textArea), BorderLayout.CENTER);
+    }
+
+    private static final class Holder
+    {
+        private static final MainFrame INSTANCE = new MainFrame();
     }
 
     public JTextArea getTextArea() {
@@ -58,5 +63,10 @@ public class MainFrame extends JFrame {
 
         menuBar.add(fileMenu);
         return menuBar;
+    }
+
+    public static MainFrame getInstance()
+    {
+        return Holder.INSTANCE;
     }
 }
