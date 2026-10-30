@@ -1,8 +1,9 @@
 package rs.raf.gui.swing;
 
-
+import lombok.Getter;
 import rs.raf.controller.ActionManager;
 import rs.raf.core.ApplicationFramework;
+import rs.raf.gui.swing.editor.EditorPanel;
 import rs.raf.gui.swing.history.HistoryPanel;
 
 import javax.swing.*;
@@ -11,15 +12,13 @@ import java.awt.event.ActionEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
+@Getter
 public final class MainFrame
 {
     public static final String TITLE = "Paraf";
 
-    private static final int TEXT_MARGIN = 8;
-    private static final int FONT_SIZE = 14;
-
     private final JFrame frame;
-    private final JTextArea textArea;
+    private final EditorPanel editorPanel;
     private final HistoryPanel historyPanel;
 
     private MainFrame()
@@ -43,18 +42,17 @@ public final class MainFrame
             }
         });
 
-        this.textArea = new JTextArea();
-        textArea.setLineWrap(true);
-        textArea.setWrapStyleWord(true);
-        textArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, FONT_SIZE));
-        textArea.setBorder(BorderFactory.createEmptyBorder(TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN, TEXT_MARGIN));
-
+        this.editorPanel = new EditorPanel();
         this.historyPanel = new HistoryPanel(app.getHistory());
+
+        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, editorPanel, historyPanel);
+        splitPane.setResizeWeight(0.9);
+        splitPane.setDividerLocation(0.9);
+        splitPane.setContinuousLayout(true);
 
         frame.setJMenuBar(new MainMenuBar(actions));
         frame.add(new MainToolBar(actions), BorderLayout.NORTH);
-        frame.add(new JScrollPane(textArea), BorderLayout.CENTER);
-        frame.add(historyPanel,BorderLayout.EAST);
+        frame.add(splitPane, BorderLayout.CENTER);
     }
 
     private static final class Holder
@@ -65,11 +63,6 @@ public final class MainFrame
     public static MainFrame getInstance()
     {
         return Holder.INSTANCE;
-    }
-
-    public JTextArea getTextArea()
-    {
-        return textArea;
     }
 
     public void display()

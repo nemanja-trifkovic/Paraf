@@ -7,7 +7,7 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-public class TextController implements DocumentListener
+public final class TextController implements DocumentListener
 {
     private final Document document;
     private final JTextArea textArea;

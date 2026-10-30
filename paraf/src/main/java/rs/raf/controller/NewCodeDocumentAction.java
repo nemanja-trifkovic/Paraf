@@ -1,6 +1,7 @@
 package rs.raf.controller;
 
 import rs.raf.core.ApplicationFramework;
+import rs.raf.gui.swing.MainFrame;
 import rs.raf.model.node.CodeDocument;
 import rs.raf.model.node.Document;
 import rs.raf.model.node.Project;
@@ -21,6 +22,7 @@ public final class NewCodeDocumentAction extends ParafAbstractAction
         Project project = app.getProject();
         Document document = new CodeDocument(project.nextDefaultName(CodeDocument.BASE_NAME));
         project.addDocument(project.getRoot(), document);
+        MainFrame.getInstance().getEditorPanel().openDocument(document);
         app.getHistory().addEntry("Created \"" + document.getName() + "\"");
     }
 }
