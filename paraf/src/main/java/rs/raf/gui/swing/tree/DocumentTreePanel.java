@@ -50,6 +50,11 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
         NodeComponent selected = getSelectedNode();
         view.setModel(new DefaultTreeModel(new NodeTreeItem(project.getRoot())));
 
+        for(int i = 0; i < view.getRowCount(); i++)
+        {
+            view.expandRow(i);
+        }
+
         if(selected != null)
         {
             TreePath path = findPathForNode(view, selected);
