@@ -28,6 +28,12 @@ public class Folder extends NodeComponent
         return List.copyOf(children);
     }
 
+    @Override
+    public Folder getTargetFolder()
+    {
+        return this;
+    }
+
     void addChild(@NonNull NodeComponent child)
     {
         children.add(child);
