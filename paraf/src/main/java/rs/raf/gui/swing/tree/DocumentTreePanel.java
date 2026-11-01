@@ -9,6 +9,8 @@ import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public final class DocumentTreePanel extends JPanel implements Subscriber
 {
@@ -25,6 +27,16 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
         project.addSubscriber(this);
 
         refreshTree();
+
+        view.addMouseListener(new MouseAdapter()
+        {
+            @Override
+            public void mousePressed(MouseEvent e)
+            {
+                if(view.getPathForLocation(e.getX(),e.getY()) == null)
+                    view.clearSelection();
+            }
+        });
     }
 
     @Override
