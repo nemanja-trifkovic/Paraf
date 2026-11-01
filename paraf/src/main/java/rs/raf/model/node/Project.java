@@ -40,4 +40,13 @@ public final class Project extends AbstractPublisher
     {
         addNode(target, document);
     }
+
+    public Folder resolveTargetFolder(NodeComponent selected)
+    {
+        if(selected == null)
+            return root;
+
+        Folder target = selected.getTargetFolder();
+        return target != null ? target : root;
+    }
 }

@@ -28,6 +28,12 @@ public abstract class Document extends NodeComponent
         return List.of();
     }
 
+    @Override
+    public Folder getTargetFolder()
+    {
+        return getParent();
+    }
+
     public String getContent()
     {
         return content;
