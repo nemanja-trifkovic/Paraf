@@ -1,0 +1,86 @@
+package rs.raf.gui.swing.tree;
+
+import lombok.NonNull;
+import rs.raf.model.Subscriber;
+import rs.raf.model.node.NodeComponent;
+import rs.raf.model.node.Project;
+
+import javax.swing.*;
+import javax.swing.tree.DefaultTreeModel;
+import javax.swing.tree.TreePath;
+import java.awt.*;
+
+public final class DocumentTreePanel extends JPanel implements Subscriber
+{
+    private final Project project;
+    private final DocumentTreeView view;
+
+    public DocumentTreePanel(@NonNull Project project)
+    {
+        this.project = project;
+        this.view = new DocumentTreeView(new DefaultTreeModel((new NodeTreeItem(project.getRoot()))));
+        setLayout(new BorderLayout());
+        add(new JScrollPane(view),BorderLayout.CENTER);
+
+        project.addSubscriber(this);
+
+        refreshTree();
+    }
+
+    @Override
+    public void update()
+    {
+        refreshTree();
+    }
+
+    private void refreshTree()
+    {
+        NodeComponent selected = getSelectedNode();
+        view.setModel(new DefaultTreeModel(new NodeTreeItem(project.getRoot())));
+
+        if(selected != null)
+        {
+            TreePath path = findPathForNode(view, selected);
+
+            if(path != null)
+            {
+                view.setSelectionPath(path);
+                view.scrollPathToVisible(path);
+            }
+        }
+    }
+
+    public NodeComponent getSelectedNode()
+    {
+        Object selected = view.getLastSelectedPathComponent();
+
+        if(selected instanceof NodeTreeItem k)
+            return k.getNode();
+
+        return null;
+    }
+
+    private TreePath findPathForNode(JTree tree, NodeComponent target)
+    {
+        NodeTreeItem root = (NodeTreeItem)tree.getModel().getRoot();
+        return findPathRecursive(root, target, new TreePath(root));
+    }
+
+    private TreePath findPathRecursive(NodeTreeItem current, NodeComponent target, TreePath path)
+    {
+        if(current.getNode() == target)
+            return path;
+
+        for (int i = 0; i < current.getChildCount(); i++)
+        {
+            NodeTreeItem child = (NodeTreeItem) current.getChildAt(i);
+
+            TreePath found = findPathRecursive(child, target, path.pathByAddingChild(child));
+
+            if (found != null)
+                return found;
+        }
+
+        return null;
+    }
+}
