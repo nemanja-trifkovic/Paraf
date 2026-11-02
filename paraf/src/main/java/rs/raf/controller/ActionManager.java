@@ -9,4 +9,6 @@ public final class ActionManager
     private final NewCodeDocumentAction newCodeDocumentAction = new NewCodeDocumentAction();
     private final NewFolderAction newFolderAction = new NewFolderAction();
     private final ExitAction exitAction = new ExitAction();
+
+    private final OpenDocumentAction openDocumentAction= new OpenDocumentAction();
 }
