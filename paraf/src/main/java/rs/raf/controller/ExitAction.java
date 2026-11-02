@@ -15,5 +15,6 @@ public class ExitAction extends ParafAbstractAction
     protected void perform(ActionEvent event)
     {
         MainFrame.getInstance().close();
+        System.exit(0);
     }
 }

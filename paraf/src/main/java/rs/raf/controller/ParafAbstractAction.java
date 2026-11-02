@@ -1,6 +1,7 @@
 package rs.raf.controller;
 
 import lombok.NonNull;
+import rs.raf.gui.swing.MainFrame;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -16,7 +17,7 @@ public abstract class ParafAbstractAction extends AbstractAction
     protected abstract void perform(ActionEvent event);
 
     @Override
-    public void actionPerformed(ActionEvent event)
+    public final void actionPerformed(ActionEvent event)
     {
         try
         {
@@ -24,7 +25,8 @@ public abstract class ParafAbstractAction extends AbstractAction
         }
         catch (Exception ex)
         {
-            JOptionPane.showMessageDialog(null, ex.getMessage(), "Message Error", JOptionPane.ERROR_MESSAGE);
+            String message = ex.getMessage() != null ? ex.getMessage() : ex.getClass().getSimpleName();
+            MainFrame.getInstance().showError(message);
         }
     }
 }
