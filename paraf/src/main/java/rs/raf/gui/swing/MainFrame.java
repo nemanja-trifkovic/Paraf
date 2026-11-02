@@ -1,5 +1,6 @@
 package rs.raf.gui.swing;
 
+import lombok.AccessLevel;
 import lombok.Getter;
 import rs.raf.controller.ActionManager;
 import rs.raf.core.ApplicationFramework;
@@ -16,6 +17,7 @@ public final class MainFrame
 {
     public static final String TITLE = "Paraf";
 
+    @Getter(AccessLevel.NONE)
     private final JFrame frame;
     private final EditorPanel editorPanel;
     private final HistoryPanel historyPanel;
