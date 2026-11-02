@@ -1,5 +1,6 @@
 package rs.raf.gui.swing;
 
+import lombok.AccessLevel;
 import lombok.Getter;
 import rs.raf.controller.ActionManager;
 import rs.raf.core.ApplicationFramework;
@@ -16,6 +17,16 @@ public final class MainFrame
 {
     public static final String TITLE = "Paraf";
 
+    private static final double FRAME_WIDTH_RATIO = 0.7;
+    private static final double FRAME_HEIGHT_RATIO = 0.7;
+    private static final int MIN_FRAME_WIDTH = 1000;
+    private static final int MIN_FRAME_HEIGHT = 600;
+
+    private static final double TREE_WIDTH_RATIO = 0.15;
+    private static final int TREE_MIN_WIDTH = 200;
+    private static final int TREE_MAX_WIDTH = 290;
+
+    @Getter(AccessLevel.NONE)
     private final JFrame frame;
     private final EditorPanel editorPanel;
     private final HistoryPanel historyPanel;
@@ -27,9 +38,27 @@ public final class MainFrame
         ActionManager actions = app.getActionManager();
 
         this.frame =new JFrame(TITLE);
+        configureFrame(actions);
 
+        this.editorPanel = new EditorPanel();
+        this.historyPanel = new HistoryPanel(app.getHistory());
+        this.treePanel = new DocumentTreePanel(app.getProject());
+
+        this.treePanel.setDoubleClickAction(actions.getOpenDocumentAction());
+
+        frame.setJMenuBar(new MainMenuBar(actions));
+        frame.add(new MainToolBar(actions), BorderLayout.NORTH);
+        frame.add(buildContent(), BorderLayout.CENTER);
+    }
+
+    private void configureFrame(ActionManager actions)
+    {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        frame.setSize(screenSize.width / 2, screenSize.height / 2);
+        int width = (int) (screenSize.width * FRAME_WIDTH_RATIO);
+        int height = (int) (screenSize.height * FRAME_HEIGHT_RATIO);
+
+        frame.setMinimumSize(new Dimension(MIN_FRAME_WIDTH,MIN_FRAME_HEIGHT));
+        frame.setSize(width,height);
         frame.setLocationRelativeTo(null);
 
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -41,34 +70,54 @@ public final class MainFrame
                 actions.getExitAction().actionPerformed(new ActionEvent(frame,ActionEvent.ACTION_PERFORMED,"close"));
             }
         });
+    }
 
-        this.editorPanel = new EditorPanel();
-        this.historyPanel = new HistoryPanel(app.getHistory());
-        this.treePanel = new DocumentTreePanel(app.getProject());
+    private JComponent buildContent()
+    {
+        JSplitPane treeEditorSplit = buildTreeEditorSplit();
+        JSplitPane contentHistorySplit = buildContentHistorySplit(treeEditorSplit);
 
-        this.treePanel.setDoubleClickAction(actions.getOpenDocumentAction());
+        contentHistorySplit.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
 
-        JSplitPane treeEditorSplit = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, treePanel, editorPanel);
-        treeEditorSplit.setResizeWeight(0);
-        treeEditorSplit.setDividerLocation(220);
-        treeEditorSplit.setContinuousLayout(true);
+        return contentHistorySplit;
+    }
 
-        JSplitPane contentHistorySplit = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, treeEditorSplit, historyPanel);
-        contentHistorySplit.setResizeWeight(0.75);
-        contentHistorySplit.setContinuousLayout(true);
+    private JSplitPane buildTreeEditorSplit()
+    {
+        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,treePanel,editorPanel);
+        split.setResizeWeight(0.0);
+        split.setDividerLocation(computeTreeWidth());
+        split.setContinuousLayout(true);
+        split.setDividerSize(6);
+        split.setBorder(null);
+        return split;
+    }
 
-        contentHistorySplit.addComponentListener(new ComponentAdapter()
+    private JSplitPane buildContentHistorySplit(Component content)
+    {
+        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, content, historyPanel);
+        split.setResizeWeight(0.75);
+        split.setContinuousLayout(true);
+        split.setDividerSize(6);
+        split.setBorder(null);
+
+        split.addComponentListener(new ComponentAdapter()
         {
             @Override
             public void componentResized(ComponentEvent e)
             {
-                contentHistorySplit.setDividerLocation(0.75);
+                split.setDividerLocation(0.75);
             }
         });
 
-        frame.setJMenuBar(new MainMenuBar(actions));
-        frame.add(new MainToolBar(actions), BorderLayout.NORTH);
-        frame.add(contentHistorySplit, BorderLayout.CENTER);
+        return split;
+    }
+
+    private int computeTreeWidth()
+    {
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int scaled = (int) (screenSize.width * TREE_WIDTH_RATIO);
+        return Math.max(TREE_MIN_WIDTH, Math.min(TREE_MAX_WIDTH, scaled));
     }
 
     private static final class Holder
