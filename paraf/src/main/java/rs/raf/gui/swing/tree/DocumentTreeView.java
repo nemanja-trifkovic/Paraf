@@ -11,5 +11,7 @@ public final class DocumentTreeView extends JTree
     {
         super(model);
         setShowsRootHandles(true);
+        setRowHeight(28);
+        setCellRenderer(new NodeTreeCellRenderer());
     }
 }

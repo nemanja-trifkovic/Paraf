@@ -34,6 +34,12 @@ public class Folder extends NodeComponent
         return this;
     }
 
+    @Override
+    public String getIconKey()
+    {
+        return "folder";
+    }
+
     void addChild(@NonNull NodeComponent child)
     {
         children.add(child);

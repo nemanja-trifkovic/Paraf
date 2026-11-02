@@ -34,6 +34,12 @@ public abstract class Document extends NodeComponent
         return getParent();
     }
 
+    @Override
+    public String getIconKey()
+    {
+        return isMonospaced() ? "code" : "plain";
+    }
+
     public String getContent()
     {
         return content;
