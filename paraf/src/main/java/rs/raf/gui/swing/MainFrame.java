@@ -9,9 +9,7 @@ import rs.raf.gui.swing.tree.DocumentTreePanel;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
+import java.awt.event.*;
 
 @Getter
 public final class MainFrame
@@ -54,8 +52,17 @@ public final class MainFrame
         treeEditorSplit.setContinuousLayout(true);
 
         JSplitPane contentHistorySplit = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, treeEditorSplit, historyPanel);
-        contentHistorySplit.setResizeWeight(0.9);
+        contentHistorySplit.setResizeWeight(0.75);
         contentHistorySplit.setContinuousLayout(true);
+
+        contentHistorySplit.addComponentListener(new ComponentAdapter()
+        {
+            @Override
+            public void componentResized(ComponentEvent e)
+            {
+                contentHistorySplit.setDividerLocation(0.75);
+            }
+        });
 
         frame.setJMenuBar(new MainMenuBar(actions));
         frame.add(new MainToolBar(actions), BorderLayout.NORTH);
