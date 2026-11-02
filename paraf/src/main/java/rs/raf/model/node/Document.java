@@ -40,6 +40,12 @@ public abstract class Document extends NodeComponent
         return isMonospaced() ? "code" : "plain";
     }
 
+    @Override
+    public Document asDocument()
+    {
+        return this;
+    }
+
     public String getContent()
     {
         return content;

@@ -46,6 +46,8 @@ public final class MainFrame
         this.historyPanel = new HistoryPanel(app.getHistory());
         this.treePanel = new DocumentTreePanel(app.getProject());
 
+        this.treePanel.setDoubleClickAction(actions.getOpenDocumentAction());
+
         JSplitPane treeEditorSplit = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, treePanel, editorPanel);
         treeEditorSplit.setResizeWeight(0);
         treeEditorSplit.setDividerLocation(220);
