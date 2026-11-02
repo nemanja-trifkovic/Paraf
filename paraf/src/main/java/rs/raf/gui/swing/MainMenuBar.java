@@ -4,6 +4,7 @@ import lombok.NonNull;
 import rs.raf.controller.ActionManager;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.KeyEvent;
 
 public final class MainMenuBar extends JMenuBar
@@ -13,6 +14,7 @@ public final class MainMenuBar extends JMenuBar
     public MainMenuBar(@NonNull ActionManager actionManager)
     {
         JMenu fileMenu = new JMenu(FILE_MENU_TITLE);
+        fileMenu.setForeground(ParafTheme.TEXT_INVERSE);
         fileMenu.setMnemonic(KeyEvent.VK_F);
 
         fileMenu.add(new JMenuItem(actionManager.getNewDocumentAction()));

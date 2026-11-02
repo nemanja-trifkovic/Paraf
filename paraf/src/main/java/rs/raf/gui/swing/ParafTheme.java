@@ -11,6 +11,7 @@ public class ParafTheme
     public final Color PRIMARY = new Color(0x0A5CA8);
     public final Color PRIMARY_LIGHT = new Color(0xECECED);
     public final Color TEXT = new Color(0x1A1A1A);
+    public final Color TEXT_INVERSE  = Color.WHITE;
 
     public void install()
     {
@@ -27,5 +28,6 @@ public class ParafTheme
         UIManager.put("TabbedPane.tabAreaBackground", PRIMARY);
         UIManager.put("ToolBar.background", PRIMARY_LIGHT);
         UIManager.put("SplitPane.background", PRIMARY_LIGHT);
+        UIManager.put("Tree.textForeground", TEXT_INVERSE);
     }
 }
