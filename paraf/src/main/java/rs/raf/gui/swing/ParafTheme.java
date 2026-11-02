@@ -13,6 +13,10 @@ public class ParafTheme
     public final Color TEXT = new Color(0x1A1A1A);
     public final Color TEXT_INVERSE  = Color.WHITE;
 
+    public final Color EDITOR_BACKGROUND = new Color(0x777777);
+    public final Color EDITOR_TEXT = Color.WHITE;
+    public final Color EDITOR_CARET = Color.WHITE;
+
     public void install()
     {
         UIManager.put("Panel.background", PRIMARY);

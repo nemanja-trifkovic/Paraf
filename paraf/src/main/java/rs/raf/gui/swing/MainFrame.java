@@ -75,11 +75,7 @@ public final class MainFrame
     private JComponent buildContent()
     {
         JSplitPane treeEditorSplit = buildTreeEditorSplit();
-        JSplitPane contentHistorySplit = buildContentHistorySplit(treeEditorSplit);
-
-        contentHistorySplit.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
-
-        return contentHistorySplit;
+        return buildContentHistorySplit(treeEditorSplit);
     }
 
     private JSplitPane buildTreeEditorSplit()

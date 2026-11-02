@@ -1,6 +1,7 @@
 package rs.raf.gui.swing.editor;
 
 import rs.raf.controller.TextController;
+import rs.raf.gui.swing.ParafTheme;
 import rs.raf.model.node.Document;
 
 import javax.swing.*;
@@ -17,10 +18,15 @@ public final class DocumentTab extends JPanel
         textArea.setFont(new Font(document.isMonospaced() ? Font.MONOSPACED : Font.SANS_SERIF,Font.PLAIN,14));
         textArea.setLineWrap(document.isLineWrap());
         textArea.setWrapStyleWord(document.isLineWrap());
-
+        textArea.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        textArea.setBackground(ParafTheme.EDITOR_BACKGROUND);
+        textArea.setForeground(ParafTheme.EDITOR_TEXT);
+        textArea.setCaretColor(ParafTheme.EDITOR_CARET);
         textArea.setText(document.getContent());
 
-        add(new JScrollPane(textArea),BorderLayout.CENTER);
+        JScrollPane scrollPane = new JScrollPane(textArea);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        add(scrollPane, BorderLayout.CENTER);
 
         new TextController(document,textArea);
     }

@@ -29,7 +29,6 @@ public final class HistoryPanel extends JPanel implements Subscriber
 
         setLayout(new BorderLayout());
         setBackground(PANEL_COLOR);
-        setBorder(BorderFactory.createLineBorder(BORDER_COLOR));
         setPreferredSize(new Dimension(260, 180));
 
         add(createHeader(), BorderLayout.NORTH);
