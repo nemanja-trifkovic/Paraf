@@ -2,9 +2,7 @@ package rs.raf.controller;
 
 import rs.raf.core.ApplicationFramework;
 import rs.raf.gui.swing.MainFrame;
-import rs.raf.model.node.Document;
-import rs.raf.model.node.PlainDocument;
-import rs.raf.model.node.Project;
+import rs.raf.model.node.*;
 
 import java.awt.event.ActionEvent;
 
@@ -20,9 +18,15 @@ public final class NewDocumentAction extends ParafAbstractAction
     {
         ApplicationFramework app = ApplicationFramework.getInstance();
         Project project = app.getProject();
+        MainFrame mainFrame = MainFrame.getInstance();
+
+        NodeComponent selected = mainFrame.getTreePanel().getSelectedNode();
+        Folder target = project.resolveTargetFolder(selected);
+
         Document document = new PlainDocument(project.nextDefaultName(PlainDocument.BASE_NAME));
-        project.addDocument(project.getRoot(), document);
-        MainFrame.getInstance().getEditorPanel().openDocument(document);
+        project.addDocument(target, document);
+
+        mainFrame.getEditorPanel().openDocument(document);
         app.getHistory().addEntry("Created \"" + document.getName() + "\"");
     }
 }

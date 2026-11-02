@@ -5,12 +5,11 @@ import rs.raf.controller.ActionManager;
 import rs.raf.core.ApplicationFramework;
 import rs.raf.gui.swing.editor.EditorPanel;
 import rs.raf.gui.swing.history.HistoryPanel;
+import rs.raf.gui.swing.tree.DocumentTreePanel;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
+import java.awt.event.*;
 
 @Getter
 public final class MainFrame
@@ -20,6 +19,7 @@ public final class MainFrame
     private final JFrame frame;
     private final EditorPanel editorPanel;
     private final HistoryPanel historyPanel;
+    private final DocumentTreePanel treePanel;
 
     private MainFrame()
     {
@@ -44,15 +44,29 @@ public final class MainFrame
 
         this.editorPanel = new EditorPanel();
         this.historyPanel = new HistoryPanel(app.getHistory());
+        this.treePanel = new DocumentTreePanel(app.getProject());
 
-        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, editorPanel, historyPanel);
-        splitPane.setResizeWeight(0.9);
-        splitPane.setDividerLocation(0.9);
-        splitPane.setContinuousLayout(true);
+        JSplitPane treeEditorSplit = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, treePanel, editorPanel);
+        treeEditorSplit.setResizeWeight(0);
+        treeEditorSplit.setDividerLocation(220);
+        treeEditorSplit.setContinuousLayout(true);
+
+        JSplitPane contentHistorySplit = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, treeEditorSplit, historyPanel);
+        contentHistorySplit.setResizeWeight(0.75);
+        contentHistorySplit.setContinuousLayout(true);
+
+        contentHistorySplit.addComponentListener(new ComponentAdapter()
+        {
+            @Override
+            public void componentResized(ComponentEvent e)
+            {
+                contentHistorySplit.setDividerLocation(0.75);
+            }
+        });
 
         frame.setJMenuBar(new MainMenuBar(actions));
         frame.add(new MainToolBar(actions), BorderLayout.NORTH);
-        frame.add(splitPane, BorderLayout.CENTER);
+        frame.add(contentHistorySplit, BorderLayout.CENTER);
     }
 
     private static final class Holder

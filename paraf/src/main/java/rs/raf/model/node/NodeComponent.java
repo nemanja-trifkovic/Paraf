@@ -22,4 +22,5 @@ public abstract class NodeComponent
     public abstract boolean isLeaf();
     public abstract List<NodeComponent> getChildren();
     public abstract Folder getTargetFolder();
+    public abstract String getIconKey();
 }
