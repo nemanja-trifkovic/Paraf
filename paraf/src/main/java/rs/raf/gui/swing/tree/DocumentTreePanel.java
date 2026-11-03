@@ -13,16 +13,19 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.List;
 
 public final class DocumentTreePanel extends JPanel implements Subscriber
 {
-    private final Project project;
+    private final DefaultTreeModel treeModel;
     private final DocumentTreeView view;
 
     public DocumentTreePanel(@NonNull Project project)
     {
-        this.project = project;
-        this.view = new DocumentTreeView(new DefaultTreeModel((new NodeTreeItem(project.getRoot()))));
+        NodeTreeItem rootItem = new NodeTreeItem(project.getRoot());
+        this.treeModel = new DefaultTreeModel(rootItem);
+        this.view = new DocumentTreeView(treeModel);
+
         setLayout(new BorderLayout());
         JScrollPane scrollPane = new JScrollPane(view);
         scrollPane.getViewport().setBackground(ParafTheme.PRIMARY);
@@ -30,8 +33,7 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
         add(scrollPane, BorderLayout.CENTER);
         setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
         project.addSubscriber(this);
-
-        refreshTree();
+        view.expandPath(new TreePath(rootItem));
 
         view.addMouseListener(new MouseAdapter()
         {
@@ -47,29 +49,54 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
     @Override
     public void update()
     {
-        refreshTree();
+        syncChildren((NodeTreeItem)treeModel.getRoot());
     }
 
-    private void refreshTree()
+    private void syncChildren(NodeTreeItem parent)
     {
-        NodeComponent selected = getSelectedNode();
-        view.setModel(new DefaultTreeModel(new NodeTreeItem(project.getRoot())));
+        List<NodeComponent> children = parent.getNode().getChildren();
 
-        for(int i = 0; i < view.getRowCount(); i++)
+        removeStaleItems(parent,children);
+
+        for (int i = 0; i < children.size(); i++)
         {
-            view.expandRow(i);
-        }
+            NodeTreeItem item = findItem(parent, children.get(i));
 
-        if(selected != null)
-        {
-            TreePath path = findPathForNode(view, selected);
-
-            if(path != null)
+            if (item == null)
             {
-                view.setSelectionPath(path);
-                view.scrollPathToVisible(path);
+                item = new NodeTreeItem(children.get(i));
+                treeModel.insertNodeInto(item, parent, i);
+                view.scrollPathToVisible(new TreePath(item.getPath()));
+            }
+            else
+            {
+                syncChildren(item);
             }
         }
+    }
+
+    private void removeStaleItems(NodeTreeItem parent, List<NodeComponent> children)
+    {
+        for (int i = parent.getChildCount() - 1; i >= 0; i--)
+        {
+            NodeTreeItem child = (NodeTreeItem)parent.getChildAt(i);
+
+            if (!children.contains(child.getNode()))
+                treeModel.removeNodeFromParent(child);
+        }
+    }
+
+    private NodeTreeItem findItem(NodeTreeItem parent, NodeComponent node)
+    {
+        for (int i = 0; i < parent.getChildCount(); i++)
+        {
+            NodeTreeItem child = (NodeTreeItem) parent.getChildAt(i);
+
+            if (child.getNode() == node)
+                return child;
+        }
+
+        return null;
     }
 
     public NodeComponent getSelectedNode()
@@ -78,30 +105,6 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
 
         if(selected instanceof NodeTreeItem treeItem)
             return treeItem.getNode();
-
-        return null;
-    }
-
-    private TreePath findPathForNode(JTree tree, NodeComponent target)
-    {
-        NodeTreeItem root = (NodeTreeItem)tree.getModel().getRoot();
-        return findPathRecursive(root, target, new TreePath(root));
-    }
-
-    private TreePath findPathRecursive(NodeTreeItem current, NodeComponent target, TreePath path)
-    {
-        if(current.getNode() == target)
-            return path;
-
-        for (int i = 0; i < current.getChildCount(); i++)
-        {
-            NodeTreeItem child = (NodeTreeItem) current.getChildAt(i);
-
-            TreePath found = findPathRecursive(child, target, path.pathByAddingChild(child));
-
-            if (found != null)
-                return found;
-        }
 
         return null;
     }
