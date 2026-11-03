@@ -22,4 +22,10 @@ public class CodeDocument extends Document
     {
         return false;
     }
+
+    @Override
+    public String getIconKey()
+    {
+        return "code";
+    }
 }

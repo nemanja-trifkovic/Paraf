@@ -22,4 +22,10 @@ public class PlainDocument extends Document
     {
         return true;
     }
+
+    @Override
+    public String getIconKey()
+    {
+        return "plain";
+    }
 }
