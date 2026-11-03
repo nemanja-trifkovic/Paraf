@@ -76,8 +76,8 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
     {
         Object selected = view.getLastSelectedPathComponent();
 
-        if(selected instanceof NodeTreeItem k)
-            return k.getNode();
+        if(selected instanceof NodeTreeItem treeItem)
+            return treeItem.getNode();
 
         return null;
     }

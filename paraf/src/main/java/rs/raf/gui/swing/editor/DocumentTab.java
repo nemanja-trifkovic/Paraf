@@ -9,12 +9,11 @@ import java.awt.*;
 
 public final class DocumentTab extends JPanel
 {
-    private final JTextArea textArea = new JTextArea();
-
     public DocumentTab(Document document)
     {
         setLayout(new BorderLayout());
 
+        JTextArea textArea = new JTextArea();
         textArea.setFont(new Font(document.isMonospaced() ? Font.MONOSPACED : Font.SANS_SERIF,Font.PLAIN,14));
         textArea.setLineWrap(document.isLineWrap());
         textArea.setWrapStyleWord(document.isLineWrap());
@@ -29,6 +28,6 @@ public final class DocumentTab extends JPanel
         scrollPane.getViewport().setBackground(ParafTheme.EDITOR_BACKGROUND);
         add(scrollPane, BorderLayout.CENTER);
 
-        new TextController(document,textArea);
+        new TextController(document, textArea);
     }
 }

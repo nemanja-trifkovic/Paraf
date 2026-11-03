@@ -4,7 +4,6 @@ import lombok.NonNull;
 import rs.raf.controller.ActionManager;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.KeyEvent;
 
 public final class MainMenuBar extends JMenuBar

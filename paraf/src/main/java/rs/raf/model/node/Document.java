@@ -1,9 +1,11 @@
 package rs.raf.model.node;
 
+import lombok.Getter;
 import lombok.NonNull;
 
 import java.util.List;
 
+@Getter
 public abstract class Document extends NodeComponent
 {
     private String content = "";
@@ -32,11 +34,6 @@ public abstract class Document extends NodeComponent
     public Folder getTargetFolder()
     {
         return getParent();
-    }
-
-    public String getContent()
-    {
-        return content;
     }
 
     public void setContent(@NonNull String content)

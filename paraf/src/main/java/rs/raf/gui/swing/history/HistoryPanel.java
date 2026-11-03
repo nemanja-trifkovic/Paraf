@@ -54,9 +54,9 @@ public final class HistoryPanel extends JPanel implements Subscriber
             }
 
             content.append("[")
-                    .append(entry.getTime().format(TIME_FORMATTER))
+                    .append(entry.time().format(TIME_FORMATTER))
                     .append("] ")
-                    .append(entry.getMessage());
+                    .append(entry.message());
         }
 
         textArea.setText(content.toString());
