@@ -40,12 +40,6 @@ public class Folder extends NodeComponent
         return "folder";
     }
 
-    @Override
-    public Document asDocument()
-    {
-        return null;
-    }
-
     void addChild(@NonNull NodeComponent child)
     {
         children.add(child);

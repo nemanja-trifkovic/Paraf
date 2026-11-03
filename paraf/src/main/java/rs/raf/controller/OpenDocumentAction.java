@@ -19,12 +19,7 @@ public final class OpenDocumentAction extends ParafAbstractAction
         MainFrame mainFrame = MainFrame.getInstance();
         NodeComponent selected = mainFrame.getTreePanel().getSelectedNode();
 
-        if(selected == null)
-            return;
-
-        Document document = selected.asDocument();
-
-        if(document != null)
+        if (selected instanceof Document document)
             mainFrame.getEditorPanel().openDocument(document);
     }
 }

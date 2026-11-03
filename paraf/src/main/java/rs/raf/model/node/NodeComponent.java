@@ -23,5 +23,4 @@ public abstract class NodeComponent
     public abstract List<NodeComponent> getChildren();
     public abstract Folder getTargetFolder();
     public abstract String getIconKey();
-    public abstract Document asDocument();
 }
