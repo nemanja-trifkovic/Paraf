@@ -24,7 +24,7 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
         this.view = new DocumentTreeView(new DefaultTreeModel((new NodeTreeItem(project.getRoot()))));
         setLayout(new BorderLayout());
         add(new JScrollPane(view),BorderLayout.CENTER);
-
+        view.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
         project.addSubscriber(this);
 
         refreshTree();
