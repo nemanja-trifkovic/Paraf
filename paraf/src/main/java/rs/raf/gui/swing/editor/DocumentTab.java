@@ -26,6 +26,7 @@ public final class DocumentTab extends JPanel
 
         JScrollPane scrollPane = new JScrollPane(textArea);
         scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        scrollPane.getViewport().setBackground(ParafTheme.EDITOR_BACKGROUND);
         add(scrollPane, BorderLayout.CENTER);
 
         new TextController(document,textArea);
