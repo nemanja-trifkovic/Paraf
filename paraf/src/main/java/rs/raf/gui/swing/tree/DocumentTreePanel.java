@@ -1,6 +1,7 @@
 package rs.raf.gui.swing.tree;
 
 import lombok.NonNull;
+import rs.raf.gui.swing.ParafTheme;
 import rs.raf.model.Subscriber;
 import rs.raf.model.node.NodeComponent;
 import rs.raf.model.node.Project;
@@ -23,8 +24,11 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
         this.project = project;
         this.view = new DocumentTreeView(new DefaultTreeModel((new NodeTreeItem(project.getRoot()))));
         setLayout(new BorderLayout());
-        add(new JScrollPane(view),BorderLayout.CENTER);
-
+        JScrollPane scrollPane = new JScrollPane(view);
+        scrollPane.getViewport().setBackground(ParafTheme.PRIMARY);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        add(scrollPane, BorderLayout.CENTER);
+        setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
         project.addSubscriber(this);
 
         refreshTree();
