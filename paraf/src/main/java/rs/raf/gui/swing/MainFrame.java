@@ -61,6 +61,16 @@ public final class MainFrame
         frame.setSize(width,height);
         frame.setLocationRelativeTo(null);
 
+        try
+        {
+            Image icon = Toolkit.getDefaultToolkit().getImage(getClass().getResource("/images/app-icon.png"));
+            frame.setIconImage(icon);
+        }
+        catch (Exception e)
+        {
+            System.err.println("App icon not found");
+        }
+
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         frame.addWindowListener(new WindowAdapter()
         {
