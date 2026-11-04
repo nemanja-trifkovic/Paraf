@@ -28,6 +28,7 @@ public final class MainFrame
 
     @Getter(AccessLevel.NONE)
     private final JFrame frame;
+    private final ActionManager actionManager;
     private final EditorPanel editorPanel;
     private final HistoryPanel historyPanel;
     private final DocumentTreePanel treePanel;
@@ -35,23 +36,23 @@ public final class MainFrame
     private MainFrame()
     {
         ApplicationFramework app = ApplicationFramework.getInstance();
-        ActionManager actions = app.getActionManager();
 
         this.frame =new JFrame(TITLE);
-        configureFrame(actions);
+        configureFrame();
 
+        this.actionManager = new ActionManager();
         this.editorPanel = new EditorPanel();
         this.historyPanel = new HistoryPanel(app.getHistory());
         this.treePanel = new DocumentTreePanel(app.getProject());
 
-        this.treePanel.setDoubleClickAction(actions.getOpenDocumentAction());
+        this.treePanel.setDoubleClickAction(actionManager.getOpenDocumentAction());
 
-        frame.setJMenuBar(new MainMenuBar(actions));
-        frame.add(new MainToolBar(actions), BorderLayout.NORTH);
+        frame.setJMenuBar(new MainMenuBar(actionManager));
+        frame.add(new MainToolBar(actionManager), BorderLayout.NORTH);
         frame.add(buildContent(), BorderLayout.CENTER);
     }
 
-    private void configureFrame(ActionManager actions)
+    private void configureFrame()
     {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         int width = (int) (screenSize.width * FRAME_WIDTH_RATIO);
@@ -77,7 +78,7 @@ public final class MainFrame
             @Override
             public void windowClosing(WindowEvent e)
             {
-                actions.getExitAction().actionPerformed(new ActionEvent(frame,ActionEvent.ACTION_PERFORMED,"close"));
+                actionManager.getExitAction().actionPerformed(new ActionEvent(frame,ActionEvent.ACTION_PERFORMED,"close"));
             }
         });
     }
