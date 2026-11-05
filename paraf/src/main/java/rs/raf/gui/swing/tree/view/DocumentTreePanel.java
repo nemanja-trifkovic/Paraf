@@ -3,6 +3,7 @@ package rs.raf.gui.swing.tree.view;
 import lombok.NonNull;
 import rs.raf.gui.swing.ParafTheme;
 import rs.raf.gui.swing.tree.controller.TreeClearSelectionListener;
+import rs.raf.gui.swing.tree.controller.TreeDoubleClickListener;
 import rs.raf.gui.swing.tree.model.NodeTreeItem;
 import rs.raf.model.Subscriber;
 import rs.raf.model.node.NodeComponent;
@@ -12,9 +13,6 @@ import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.util.List;
 
 public final class DocumentTreePanel extends JPanel implements Subscriber
@@ -37,7 +35,6 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
         project.addSubscriber(this);
         view.expandPath(new TreePath(rootItem));
         TreeClearSelectionListener treeClearSelectionListener = new TreeClearSelectionListener(view);
-
         view.addMouseListener(treeClearSelectionListener);
     }
 
@@ -106,14 +103,7 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
 
     public void setDoubleClickAction(Action action)
     {
-        view.addMouseListener(new MouseAdapter()
-        {
-            @Override
-            public void mouseClicked(MouseEvent e)
-            {
-                if(e.getClickCount() == 2 && view.getPathForLocation(e.getX(),e.getY()) != null)
-                    action.actionPerformed(new ActionEvent(view,ActionEvent.ACTION_PERFORMED,"open"));
-            }
-        });
+        TreeDoubleClickListener treeDoubleClickListener = new TreeDoubleClickListener(view, action);
+        view.addMouseListener(treeDoubleClickListener);
     }
 }
