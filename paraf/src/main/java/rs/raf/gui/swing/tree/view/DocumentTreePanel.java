@@ -2,6 +2,7 @@ package rs.raf.gui.swing.tree.view;
 
 import lombok.NonNull;
 import rs.raf.gui.swing.ParafTheme;
+import rs.raf.gui.swing.tree.controller.TreeClearSelectionListener;
 import rs.raf.gui.swing.tree.model.NodeTreeItem;
 import rs.raf.model.Subscriber;
 import rs.raf.model.node.NodeComponent;
@@ -35,16 +36,9 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
         setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
         project.addSubscriber(this);
         view.expandPath(new TreePath(rootItem));
+        TreeClearSelectionListener treeClearSelectionListener = new TreeClearSelectionListener(view);
 
-        view.addMouseListener(new MouseAdapter()
-        {
-            @Override
-            public void mousePressed(MouseEvent e)
-            {
-                if(view.getPathForLocation(e.getX(),e.getY()) == null)
-                    view.clearSelection();
-            }
-        });
+        view.addMouseListener(treeClearSelectionListener);
     }
 
     @Override
