@@ -17,14 +17,14 @@ public final class NewCodeDocumentAction extends ParafAbstractAction
     protected void perform(ActionEvent event)
     {
         ApplicationFramework app = ApplicationFramework.getInstance();
-        Project project = app.getProject();
+        NodeManager nodeManager = app.getNodeManager();
         MainFrame mainFrame = MainFrame.getInstance();
 
         NodeComponent selected = mainFrame.getTreePanel().getSelectedNode();
-        Folder target = project.resolveTargetFolder(selected);
+        Folder target = nodeManager.resolveTargetFolder(selected);
 
-        Document document = new CodeDocument(project.nextDefaultName(CodeDocument.BASE_NAME));
-        project.addDocument(target, document);
+        Document document = new CodeDocument(nodeManager.nextDefaultName(CodeDocument.BASE_NAME));
+        nodeManager.addDocument(target, document);
 
         mainFrame.getEditorPanel().openDocument(document);
         app.getHistory().addEntry("Created \"" + document.getName() + "\"");
