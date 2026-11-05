@@ -1,4 +1,4 @@
-package rs.raf.gui.swing.tree;
+package rs.raf.gui.swing.tree.view;
 
 import lombok.NonNull;
 

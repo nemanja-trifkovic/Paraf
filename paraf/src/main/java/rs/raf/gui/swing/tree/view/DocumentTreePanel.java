@@ -1,7 +1,8 @@
-package rs.raf.gui.swing.tree;
+package rs.raf.gui.swing.tree.view;
 
 import lombok.NonNull;
 import rs.raf.gui.swing.ParafTheme;
+import rs.raf.gui.swing.tree.model.NodeTreeItem;
 import rs.raf.model.Subscriber;
 import rs.raf.model.node.NodeComponent;
 import rs.raf.model.node.Project;

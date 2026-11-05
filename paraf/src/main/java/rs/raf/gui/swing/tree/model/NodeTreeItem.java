@@ -1,4 +1,4 @@
-package rs.raf.gui.swing.tree;
+package rs.raf.gui.swing.tree.model;
 
 import lombok.Getter;
 import rs.raf.model.node.NodeComponent;

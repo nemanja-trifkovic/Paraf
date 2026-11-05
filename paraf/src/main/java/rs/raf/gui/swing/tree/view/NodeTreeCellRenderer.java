@@ -1,4 +1,6 @@
-package rs.raf.gui.swing.tree;
+package rs.raf.gui.swing.tree.view;
+
+import rs.raf.gui.swing.tree.model.NodeTreeItem;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellRenderer;

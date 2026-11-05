@@ -6,7 +6,7 @@ import rs.raf.controller.ActionManager;
 import rs.raf.core.ApplicationFramework;
 import rs.raf.gui.swing.editor.EditorPanel;
 import rs.raf.gui.swing.history.HistoryPanel;
-import rs.raf.gui.swing.tree.DocumentTreePanel;
+import rs.raf.gui.swing.tree.view.DocumentTreePanel;
 
 import javax.swing.*;
 import java.awt.*;
