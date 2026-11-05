@@ -7,7 +7,7 @@ import rs.raf.model.AbstractPublisher;
 import rs.raf.model.naming.NamingStrategy;
 
 @Getter
-public final class Project extends AbstractPublisher
+public final class NodeManager extends AbstractPublisher
 {
     private static final String ROOT_NAME = "Project";
 
@@ -15,7 +15,7 @@ public final class Project extends AbstractPublisher
     @Getter(AccessLevel.NONE)
     private final NamingStrategy namingStrategy;
 
-    public Project(@NonNull NamingStrategy namingStrategy)
+    public NodeManager(@NonNull NamingStrategy namingStrategy)
     {
         this.namingStrategy = namingStrategy;
     }

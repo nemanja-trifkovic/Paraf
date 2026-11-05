@@ -43,7 +43,7 @@ public final class MainFrame
         this.actionManager = new ActionManager();
         this.editorPanel = new EditorPanel();
         this.historyPanel = new HistoryPanel(app.getHistory());
-        this.treePanel = new DocumentTreePanel(app.getProject());
+        this.treePanel = new DocumentTreePanel(app.getNodeManager());
 
         this.treePanel.setDoubleClickAction(actionManager.getOpenDocumentAction());
 

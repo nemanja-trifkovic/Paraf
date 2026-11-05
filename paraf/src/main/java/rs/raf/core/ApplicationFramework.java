@@ -5,17 +5,17 @@ import lombok.Getter;
 import rs.raf.gui.swing.MainFrame;
 import rs.raf.model.history.History;
 import rs.raf.model.naming.SequentialNamingStrategy;
-import rs.raf.model.node.Project;
+import rs.raf.model.node.NodeManager;
 
 @Getter
 public final class ApplicationFramework
 {
-    private final Project project;
+    private final NodeManager nodeManager;
     private final History history;
 
     private ApplicationFramework()
     {
-        this.project = new Project(new SequentialNamingStrategy());
+        this.nodeManager = new NodeManager(new SequentialNamingStrategy());
         this.history = new History();
     }
 

@@ -4,7 +4,7 @@ import rs.raf.core.ApplicationFramework;
 import rs.raf.gui.swing.MainFrame;
 import rs.raf.model.node.Folder;
 import rs.raf.model.node.NodeComponent;
-import rs.raf.model.node.Project;
+import rs.raf.model.node.NodeManager;
 
 import java.awt.event.ActionEvent;
 
@@ -19,14 +19,14 @@ public final class NewFolderAction extends ParafAbstractAction
     protected void perform(ActionEvent event)
     {
         ApplicationFramework app = ApplicationFramework.getInstance();
-        Project project = app.getProject();
+        NodeManager nodeManager = app.getNodeManager();
         MainFrame mainFrame = MainFrame.getInstance();
 
         NodeComponent selected = mainFrame.getTreePanel().getSelectedNode();
-        Folder target = project.resolveTargetFolder(selected);
+        Folder target = nodeManager.resolveTargetFolder(selected);
 
-        Folder folder = new Folder(project.nextDefaultName(Folder.BASE_NAME));
-        project.addFolder(target, folder);
+        Folder folder = new Folder(nodeManager.nextDefaultName(Folder.BASE_NAME));
+        nodeManager.addFolder(target, folder);
 
         app.getHistory().addEntry("Created folder \"" + folder.getName() + "\"");
     }

@@ -7,7 +7,7 @@ import rs.raf.gui.swing.tree.controller.TreeDoubleClickListener;
 import rs.raf.gui.swing.tree.model.NodeTreeItem;
 import rs.raf.model.Subscriber;
 import rs.raf.model.node.NodeComponent;
-import rs.raf.model.node.Project;
+import rs.raf.model.node.NodeManager;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
@@ -20,9 +20,9 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
     private final DefaultTreeModel treeModel;
     private final DocumentTreeView view;
 
-    public DocumentTreePanel(@NonNull Project project)
+    public DocumentTreePanel(@NonNull NodeManager nodeManager)
     {
-        NodeTreeItem rootItem = new NodeTreeItem(project.getRoot());
+        NodeTreeItem rootItem = new NodeTreeItem(nodeManager.getRoot());
         this.treeModel = new DefaultTreeModel(rootItem);
         this.view = new DocumentTreeView(treeModel);
 
@@ -32,7 +32,7 @@ public final class DocumentTreePanel extends JPanel implements Subscriber
         scrollPane.setBorder(BorderFactory.createEmptyBorder());
         add(scrollPane, BorderLayout.CENTER);
         setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
-        project.addSubscriber(this);
+        nodeManager.addSubscriber(this);
         view.expandPath(new TreePath(rootItem));
         TreeClearSelectionListener treeClearSelectionListener = new TreeClearSelectionListener(view);
         view.addMouseListener(treeClearSelectionListener);
