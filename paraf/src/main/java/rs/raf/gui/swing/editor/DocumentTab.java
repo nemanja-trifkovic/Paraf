@@ -13,6 +13,18 @@ public final class DocumentTab extends JPanel
     {
         setLayout(new BorderLayout());
 
+        JTextArea textArea = getTextArea(document);
+
+        JScrollPane scrollPane = new JScrollPane(textArea);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        scrollPane.getViewport().setBackground(ParafTheme.EDITOR_BACKGROUND);
+        add(scrollPane, BorderLayout.CENTER);
+
+        textArea.getDocument().addDocumentListener(new TextController(document,textArea));
+    }
+
+    private static JTextArea getTextArea(Document document)
+    {
         JTextArea textArea = new JTextArea();
         textArea.setFont(new Font(document.isMonospaced() ? Font.MONOSPACED : Font.SANS_SERIF,Font.PLAIN,14));
         textArea.setLineWrap(document.isLineWrap());
@@ -22,12 +34,6 @@ public final class DocumentTab extends JPanel
         textArea.setForeground(ParafTheme.EDITOR_TEXT);
         textArea.setCaretColor(ParafTheme.EDITOR_CARET);
         textArea.setText(document.getContent());
-
-        JScrollPane scrollPane = new JScrollPane(textArea);
-        scrollPane.setBorder(BorderFactory.createEmptyBorder());
-        scrollPane.getViewport().setBackground(ParafTheme.EDITOR_BACKGROUND);
-        add(scrollPane, BorderLayout.CENTER);
-
-        new TextController(document, textArea);
+        return textArea;
     }
 }
