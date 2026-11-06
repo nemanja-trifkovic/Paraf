@@ -2,42 +2,22 @@ package rs.raf.model.node;
 
 import lombok.Getter;
 import lombok.NonNull;
+import lombok.Setter;
 
 import java.util.List;
 
+@Setter
 @Getter
-public abstract class Document extends NodeComponent
+public abstract class Document extends NodeLeaf
 {
+    @NonNull
     private String content = "";
 
-    public Document(@NonNull String name)
+    protected Document(@NonNull String name)
     {
         super(name);
     }
 
     public abstract boolean isMonospaced();
     public abstract boolean isLineWrap();
-
-    @Override
-    public boolean isLeaf()
-    {
-        return true;
-    }
-
-    @Override
-    public List<NodeComponent> getChildren()
-    {
-        return List.of();
-    }
-
-    @Override
-    public Folder getTargetFolder()
-    {
-        return getParent();
-    }
-
-    public void setContent(@NonNull String content)
-    {
-        this.content = content;
-    }
 }

@@ -5,13 +5,15 @@ import lombok.NonNull;
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
 
-public final class DocumentTreeView extends JTree
+public final class NodeTreeView extends JTree
 {
-    public DocumentTreeView(@NonNull DefaultTreeModel model)
+    public NodeTreeView(@NonNull DefaultTreeModel model)
     {
         super(model);
+
         setShowsRootHandles(true);
-        setRowHeight(28);
+        setRowHeight(29);
+
         setCellRenderer(new NodeTreeCellRenderer());
     }
 }

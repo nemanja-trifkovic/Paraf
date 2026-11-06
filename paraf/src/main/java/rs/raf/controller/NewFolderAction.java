@@ -4,6 +4,7 @@ import rs.raf.core.ApplicationFramework;
 import rs.raf.gui.swing.MainFrame;
 import rs.raf.model.node.Folder;
 import rs.raf.model.node.NodeComponent;
+import rs.raf.model.node.NodeComposite;
 import rs.raf.model.node.NodeManager;
 
 import java.awt.event.ActionEvent;
@@ -22,8 +23,8 @@ public final class NewFolderAction extends ParafAbstractAction
         NodeManager nodeManager = app.getNodeManager();
         MainFrame mainFrame = MainFrame.getInstance();
 
-        NodeComponent selected = mainFrame.getTreePanel().getSelectedNode();
-        Folder target = nodeManager.resolveTargetFolder(selected);
+        NodeComponent selected = mainFrame.getNodeTree().getSelectedNode();
+        NodeComposite target = nodeManager.resolveTargetComposite(selected);
 
         Folder folder = new Folder(nodeManager.nextDefaultName(Folder.BASE_NAME));
         nodeManager.addFolder(target, folder);
