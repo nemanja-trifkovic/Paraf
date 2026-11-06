@@ -3,6 +3,7 @@ package rs.raf.core;
 
 import lombok.Getter;
 import rs.raf.gui.swing.MainFrame;
+import rs.raf.gui.swing.ParafTheme;
 import rs.raf.model.history.History;
 import rs.raf.model.naming.SequentialNamingStrategy;
 import rs.raf.model.node.NodeManager;
@@ -31,6 +32,7 @@ public final class ApplicationFramework
 
     public void initialize()
     {
+        ParafTheme.install();
         MainFrame.getInstance().display();
     }
 }
