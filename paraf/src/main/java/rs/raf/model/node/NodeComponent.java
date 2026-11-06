@@ -11,16 +11,17 @@ import java.util.List;
 public abstract class NodeComponent
 {
     private final String name;
-    @Setter(AccessLevel.PACKAGE)
-    private Folder parent;
 
-    public NodeComponent(@NonNull String name)
+    @Setter(AccessLevel.PACKAGE)
+    private NodeComposite parent;
+
+    protected NodeComponent(@NonNull String name)
     {
         this.name = name;
     }
 
     public abstract boolean isLeaf();
     public abstract List<NodeComponent> getChildren();
-    public abstract Folder getTargetFolder();
+    public abstract NodeComposite getTargetComposite();
     public abstract String getIconKey();
 }

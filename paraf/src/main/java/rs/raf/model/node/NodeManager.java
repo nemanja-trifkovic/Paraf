@@ -12,6 +12,7 @@ public final class NodeManager extends AbstractPublisher
     private static final String ROOT_NAME = "Project";
 
     private final Folder root = new Folder(ROOT_NAME);
+
     @Getter(AccessLevel.NONE)
     private final NamingStrategy namingStrategy;
 
@@ -25,28 +26,28 @@ public final class NodeManager extends AbstractPublisher
         return namingStrategy.nextName(baseName);
     }
 
-    private void addNode(@NonNull Folder target, @NonNull NodeComponent node)
+    private void addNode(@NonNull NodeComposite target, @NonNull NodeComponent node)
     {
         target.addChild(node);
         notifySubscribers();
     }
 
-    public void addFolder(@NonNull Folder target, @NonNull Folder folder)
+    public void addFolder(@NonNull NodeComposite target, @NonNull Folder folder)
     {
         addNode(target, folder);
     }
 
-    public void addDocument(@NonNull Folder target, @NonNull Document document)
+    public void addDocument(@NonNull NodeComposite target, @NonNull Document document)
     {
         addNode(target, document);
     }
 
-    public Folder resolveTargetFolder(NodeComponent selected)
+    public NodeComposite resolveTargetComposite(NodeComponent selected)
     {
-        if(selected == null)
+        if (selected == null)
             return root;
 
-        Folder target = selected.getTargetFolder();
+        NodeComposite target = selected.getTargetComposite();
         return target != null ? target : root;
     }
 }

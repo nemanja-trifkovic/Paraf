@@ -21,7 +21,7 @@ public final class NewDocumentAction extends ParafAbstractAction
         MainFrame mainFrame = MainFrame.getInstance();
 
         NodeComponent selected = mainFrame.getTreePanel().getSelectedNode();
-        Folder target = nodeManager.resolveTargetFolder(selected);
+        NodeComposite target = nodeManager.resolveTargetComposite(selected);
 
         Document document = new PlainDocument(nodeManager.nextDefaultName(PlainDocument.BASE_NAME));
         nodeManager.addDocument(target, document);
