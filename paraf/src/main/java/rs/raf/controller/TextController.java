@@ -16,8 +16,6 @@ public final class TextController implements DocumentListener
     {
         this.document = document;
         this.textArea = textArea;
-
-        textArea.getDocument().addDocumentListener(this);
     }
 
     @Override
