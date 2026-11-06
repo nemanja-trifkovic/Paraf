@@ -7,7 +7,7 @@ import rs.raf.core.ApplicationFramework;
 import rs.raf.gui.swing.editor.EditorPanel;
 import rs.raf.gui.swing.history.HistoryPanel;
 import rs.raf.gui.swing.tree.NodeTree;
-import rs.raf.gui.swing.tree.NodeTreeImplementation;
+import rs.raf.gui.swing.tree.SwingNodeTree;
 import rs.raf.gui.swing.tree.view.NodeTreeView;
 
 import javax.swing.*;
@@ -46,7 +46,7 @@ public final class MainFrame
 
         this.editorPanel = new EditorPanel();
         this.historyPanel = new HistoryPanel(app.getHistory());
-        this.nodeTree = new NodeTreeImplementation(app.getNodeManager());
+        this.nodeTree = new SwingNodeTree(app.getNodeManager());
         this.treeView =nodeTree.generateTree(app.getNodeManager().getRoot());
         nodeTree.setDoubleClickAction(actionManager.getOpenDocumentAction());
 

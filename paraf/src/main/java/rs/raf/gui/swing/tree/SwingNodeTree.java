@@ -13,12 +13,12 @@ import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
 
-public final class NodeTreeImplementation implements NodeTree
+public final class SwingNodeTree implements NodeTree
 {
     private final NodeTreeSync treeSync = new NodeTreeSync();
     private NodeTreeView view;
 
-    public NodeTreeImplementation(@NonNull NodeManager nodeManager)
+    public SwingNodeTree(@NonNull NodeManager nodeManager)
     {
         nodeManager.addSubscriber(treeSync);
     }
