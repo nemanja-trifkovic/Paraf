@@ -23,7 +23,7 @@ public final class NewFolderAction extends ParafAbstractAction
         NodeManager nodeManager = app.getNodeManager();
         MainFrame mainFrame = MainFrame.getInstance();
 
-        NodeComponent selected = mainFrame.getTreePanel().getSelectedNode();
+        NodeComponent selected = mainFrame.getNodeTree().getSelectedNode();
         NodeComposite target = nodeManager.resolveTargetComposite(selected);
 
         Folder folder = new Folder(nodeManager.nextDefaultName(Folder.BASE_NAME));

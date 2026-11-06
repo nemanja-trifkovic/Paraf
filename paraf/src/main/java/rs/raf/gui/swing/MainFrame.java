@@ -6,7 +6,9 @@ import rs.raf.controller.ActionManager;
 import rs.raf.core.ApplicationFramework;
 import rs.raf.gui.swing.editor.EditorPanel;
 import rs.raf.gui.swing.history.HistoryPanel;
-import rs.raf.gui.swing.tree.view.DocumentTreePanel;
+import rs.raf.gui.swing.tree.NodeTree;
+import rs.raf.gui.swing.tree.NodeTreeImplementation;
+import rs.raf.gui.swing.tree.view.NodeTreeView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -31,21 +33,22 @@ public final class MainFrame
     private final ActionManager actionManager;
     private final EditorPanel editorPanel;
     private final HistoryPanel historyPanel;
-    private final DocumentTreePanel treePanel;
+    private final NodeTree nodeTree;
+    private final NodeTreeView treeView;
 
     private MainFrame()
     {
         ApplicationFramework app = ApplicationFramework.getInstance();
 
-        this.frame =new JFrame(TITLE);
+        this.frame = new JFrame(TITLE);
+        this.actionManager = new ActionManager();
         configureFrame();
 
-        this.actionManager = new ActionManager();
         this.editorPanel = new EditorPanel();
         this.historyPanel = new HistoryPanel(app.getHistory());
-        this.treePanel = new DocumentTreePanel(app.getNodeManager());
-
-        this.treePanel.setDoubleClickAction(actionManager.getOpenDocumentAction());
+        this.nodeTree = new NodeTreeImplementation(app.getNodeManager());
+        this.treeView =nodeTree.generateTree(app.getNodeManager().getRoot());
+        nodeTree.setDoubleClickAction(actionManager.getOpenDocumentAction());
 
         frame.setJMenuBar(new MainMenuBar(actionManager));
         frame.add(new MainToolBar(actionManager), BorderLayout.NORTH);
@@ -58,8 +61,8 @@ public final class MainFrame
         int width = (int) (screenSize.width * FRAME_WIDTH_RATIO);
         int height = (int) (screenSize.height * FRAME_HEIGHT_RATIO);
 
-        frame.setMinimumSize(new Dimension(MIN_FRAME_WIDTH,MIN_FRAME_HEIGHT));
-        frame.setSize(width,height);
+        frame.setMinimumSize(new Dimension(MIN_FRAME_WIDTH, MIN_FRAME_HEIGHT));
+        frame.setSize(width, height);
         frame.setLocationRelativeTo(null);
 
         try
@@ -71,14 +74,13 @@ public final class MainFrame
         {
             System.err.println("App icon not found");
         }
-
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         frame.addWindowListener(new WindowAdapter()
         {
             @Override
             public void windowClosing(WindowEvent e)
             {
-                actionManager.getExitAction().actionPerformed(new ActionEvent(frame,ActionEvent.ACTION_PERFORMED,"close"));
+                actionManager.getExitAction().actionPerformed(new ActionEvent(frame, ActionEvent.ACTION_PERFORMED, "close"));
             }
         });
     }
@@ -91,13 +93,25 @@ public final class MainFrame
 
     private JSplitPane buildTreeEditorSplit()
     {
-        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,treePanel,editorPanel);
+        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,buildTreePanel(),editorPanel);
         split.setResizeWeight(0.0);
         split.setDividerLocation(computeTreeWidth());
         split.setContinuousLayout(true);
         split.setDividerSize(6);
         split.setBorder(null);
         return split;
+    }
+
+    private JComponent buildTreePanel()
+    {
+        JScrollPane scrollPane = new JScrollPane(treeView);
+        scrollPane.getViewport().setBackground(ParafTheme.PRIMARY);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        panel.add(scrollPane, BorderLayout.CENTER);
+        return panel;
     }
 
     private JSplitPane buildContentHistorySplit(Component content)
