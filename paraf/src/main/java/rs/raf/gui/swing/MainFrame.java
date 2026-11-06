@@ -117,19 +117,10 @@ public final class MainFrame
     private JSplitPane buildContentHistorySplit(Component content)
     {
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, content, historyPanel);
-        split.setResizeWeight(0.75);
+        split.setResizeWeight(0.85);
         split.setContinuousLayout(true);
         split.setDividerSize(6);
         split.setBorder(null);
-
-        split.addComponentListener(new ComponentAdapter()
-        {
-            @Override
-            public void componentResized(ComponentEvent e)
-            {
-                split.setDividerLocation(0.75);
-            }
-        });
 
         return split;
     }
